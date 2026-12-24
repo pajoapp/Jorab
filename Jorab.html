@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پکیج مدیریت داخلی فروشگاه و بهره‌وری پرسنل | گروه الماس</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1e293b;
+    --accent:#c2410c;
+    --accent-light:#fff7ed;
+    --blue:#0f4c81;
+    --success:#15803d;
+    --warning:#b45309;
+    --danger:#b91c1c;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Vazirmatn', Tahoma, sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.8;
+    padding-bottom:40px;
+  }
+  header{
+    background:linear-gradient(135deg, #1e293b, #334155);
+    color:#fff; padding:24px 20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    border-bottom:4px solid var(--accent);
+  }
+  .header-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+  }
+  header h1{font-size:1.4rem; font-weight:800;}
+  header p{font-size:.88rem; opacity:.9; margin-top:4px;}
+  .btn{
+    border:none; cursor:pointer; padding:10px 16px; border-radius:8px;
+    font-family:inherit; font-weight:600; font-size:.86rem; transition:.2s;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn-light{background:#fff; color:#1e293b;}
+  .btn-light:hover{background:#e2e8f0;}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:#9a3412;}
+  .btn-sm{padding:6px 12px; font-size:.8rem;}
+
+  .tabs-wrap{
+    background:#fff; border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:20; box-shadow:0 2px 6px rgba(0,0,0,.04);
+  }
+  .tabs{
+    max-width:1200px; margin:0 auto; display:flex; overflow-x:auto; gap:4px; padding:8px 16px;
+  }
+  .tab-btn{
+    background:transparent; border:none; cursor:pointer;
+    padding:10px 16px; border-radius:8px; font-family:inherit;
+    font-weight:700; color:var(--muted); white-space:nowrap; font-size:.88rem;
+  }
+  .tab-btn:hover{background:#f3f4f6; color:var(--text);}
+  .tab-btn.active{background:var(--accent-light); color:var(--accent);}
+
+  main{max-width:1200px; margin:24px auto; padding:0 16px;}
+  .tab-content{display:none;}
+  .tab-content.active{display:block; animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .card{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:20px; margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+  }
+  .card-title{
+    font-size:1.08rem; font-weight:800; color:var(--primary);
+    margin-bottom:14px; display:flex; align-items:center; gap:8px;
+    border-bottom:2px solid #f3f4f6; padding-bottom:10px;
+  }
+  .card-title .badge{
+    background:var(--accent-light); color:var(--accent); font-size:.72rem;
+    padding:3px 8px; border-radius:20px; font-weight:700;
+  }
+
+  .kpi-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:14px;
+    margin-bottom:20px;
+  }
+  .kpi{
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:16px; position:relative; overflow:hidden;
+  }
+  .kpi::before{
+    content:''; position:absolute; right:0; top:0; bottom:0; width:4px; background:var(--accent);
+  }
+  .kpi.green::before{background:var(--success);}
+  .kpi.blue::before{background:var(--blue);}
+  .kpi-label{font-size:.8rem; color:var(--muted); margin-bottom:4px;}
+  .kpi-val{font-size:1.3rem; font-weight:800; color:var(--text);}
+  .kpi-sub{font-size:.75rem; color:var(--muted); margin-top:4px;}
+
+  .progress-wrap{
+    display:flex; align-items:center; gap:14px; margin-bottom:16px;
+    background:#f9fafb; padding:12px 16px; border-radius:10px; border:1px solid var(--border);
+  }
+  .progress-bar{
+    flex:1; height:10px; background:#e5e7eb; border-radius:20px; overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:0%; background:linear-gradient(90deg, var(--accent), #f97316);
+    transition:width .3s ease;
+  }
+  .progress-text{font-weight:800; font-size:.9rem; color:var(--accent); min-width:90px; text-align:left;}
+
+  .checklist-group{margin-bottom:18px;}
+  .checklist-group h4{
+    font-size:.95rem; color:var(--accent); margin-bottom:8px;
+    padding-right:8px; border-right:3px solid var(--accent);
+  }
+  .check-item{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:10px 12px; border:1px solid var(--border); border-radius:8px;
+    margin-bottom:8px; background:#fff; cursor:pointer; transition:.15s;
+  }
+  .check-item:hover{background:#f9fafb;}
+  .check-item.checked{background:#f0fdf4; border-color:#86efac;}
+  .check-item input[type=checkbox]{
+    width:18px; height:18px; accent-color:var(--success); margin-top:4px; cursor:pointer; flex-shrink:0;
+  }
+  .check-item .txt{font-size:.88rem;}
+  .check-item .txt small{display:block; color:var(--muted); font-size:.78rem;}
+
+  .grid-2{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px;}
+  .field{display:flex; flex-direction:column; gap:5px;}
+  .field label{font-size:.83rem; font-weight:600; color:#374151;}
+  .field input, .field select{
+    padding:9px 12px; border:1px solid #d1d5db; border-radius:8px;
+    font-family:inherit; font-size:.9rem; background:#fff; color:var(--text);
+  }
+  .field input:focus, .field select:focus{
+    outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(194,65,12,.12);
+  }
+  .calc-results{
+    margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:12px;
+  }
+  .res-box{
+    background:#f9fafb; border:1px solid var(--border); border-radius:10px; padding:12px 14px;
+  }
+  .res-box.highlight{background:#fff7ed; border-color:#fdba74;}
+  .res-box.good{background:#f0fdf4; border-color:#86efac;}
+  .res-box .lbl{font-size:.78rem; color:var(--muted);}
+  .res-box .val{font-size:1.08rem; font-weight:800; color:var(--accent); margin-top:2px;}
+  .res-box.good .val{color:var(--success);}
+
+  table{width:100%; border-collapse:collapse; font-size:.85rem;}
+  .table-responsive{overflow-x:auto;}
+  th, td{padding:10px 8px; border:1px solid var(--border); text-align:center; vertical-align:middle;}
+  th{background:#f3f4f6; color:#1e293b; font-weight:700; font-size:.8rem;}
+  td input{
+    width:85px; padding:6px; border:1px solid #d1d5db; border-radius:6px;
+    text-align:center; font-family:inherit; font-size:.84rem;
+  }
+  td input:focus{outline:none; border-color:var(--accent);}
+
+  .summary-bar{
+    margin-top:14px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;
+    justify-content:space-between; background:#f9fafb; padding:12px 16px;
+    border-radius:10px; border:1px solid var(--border);
+  }
+  .summary-bar .item{font-size:.86rem;}
+  .summary-bar .item strong{color:var(--accent); font-size:1rem;}
+
+  footer{
+    max-width:1200px; margin:24px auto 0; padding:14px 16px;
+    text-align:center; font-size:.78rem; color:var(--muted);
+    border-top:1px solid var(--border);
+  }
+
+  @media print{
+    header{background:#1e293b !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .tabs-wrap, .no-print{display:none !important;}
+    .tab-content{display:block !important; page-break-inside:avoid; margin-bottom:20px;}
+    body{background:#fff; padding:0;}
+    .card{box-shadow:none; border:1px solid #cbd5e1; break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>📊 پکیج مدیریت داخلی فروشگاه و بهره‌وری پرسنل</h1>
+      <p>نمونه روش کار برای مدیر داخلی | گروه الماس (عمده‌فروشی جوراب و لباس زیر) • نرم‌افزار هلو</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-light" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap no-print">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-overview', this)">۱. نمای کلی و برنامه ۹۰ روزه</button>
+    <button class="tab-btn" onclick="switchTab('tab-checklist', this)">۲. چک‌لیست نظم فروشگاه</button>
+    <button class="tab-btn" onclick="switchTab('tab-shift', this)">۳. شیفت و وظایف پرسنل</button>
+    <button class="tab-btn" onclick="switchTab('tab-salary', this)">۴. محاسبه‌گر پورسانت و حقوق</button>
+    <button class="tab-btn" onclick="switchTab('tab-report', this)">۵. گزارش هفتگی به مدیرعامل</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- تب ۱: نمای کلی -->
+  <section id="tab-overview" class="tab-content active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">هدف تحقق فروش ماهانه</div>
+        <div class="kpi-val">≥ ۱۰۰٪</div>
+        <div class="kpi-sub">پیگیری روزانه توسط سرپرست فروش</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-label">دقت موجودی هلو ↔ انبار</div>
+        <div class="kpi-val">≥ ۹۸٪</div>
+        <div class="kpi-sub">مغایرت حداکثر ۲٪ در شمارش هفتگی</div>
+      </div>
+      <div class="kpi blue">
+        <div class="kpi-label">نظم چیدمان و برچسب قیمت</div>
+        <div class="kpi-val">۱۰۰٪</div>
+        <div class="kpi-sub">کنترل روزانه قبل از بازگشایی</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-label">ارسال به‌موقع لیست بیمه</div>
+        <div class="kpi-val">≤ ۵ روز کاری</div>
+        <div class="kpi-sub">پیش از پایان مهلت سازمان تأمین اجتماعی</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧭 برنامه ۳۰-۶۰-۹۰ روزه مدیر داخلی <span class="badge">نقشه راه ورود</span></div>
+      <div class="grid-2">
+        <div class="res-box highlight">
+          <div class="lbl" style="font-weight:800; color:var(--accent);">روزهای ۱ تا ۳۰ — نظم‌دهی پایه</div>
+          <ul style="font-size:.84rem; padding-right:18px; margin-top:6px;">
+            <li>شمارش و تطبیق موجودی انبار با هلو</li>
+            <li>اصلاح چیدمان جوراب و لباس زیر بر اساس پرفروش‌ها</li>
+            <li>برقراری شیفت و شرح وظایف مکتوب پرسنل</li>
+            <li>کنترل برچسب قیمت و جلوگیری از فروش اشتباه</li>
+          </ul>
+        </div>
+        <div class="res-box highlight">
+          <div class="lbl" style="font-weight:800; color:var(--accent);">روزهای ۳۱ تا ۶۰ — بهره‌وری و انگیزه</div>
+          <ul style="font-size:.84rem; padding-right:18px; margin-top:6px;">
+            <li>اجرای سیستم پورسانت پلکانی شفاف</li>
+            <li>آموزش فروش مکمل (ست جوراب + لباس زیر)</li>
+            <li>کنترل فاکتورهای هلو و کاهش ضایعات/کسری</li>
+            <li>پیگیری بدهی مشتریان عمده و وصول مطالبات</li>
+          </ul>
+        </div>
+        <div class="res-box highlight">
+          <div class="lbl" style="font-weight:800; color:var(--accent);">روزهای ۶۱ تا ۹۰ — گزارش‌دهی و رشد</div>
+          <ul style="font-size:.84rem; padding-right:18px; margin-top:6px;">
+            <li>استقرار گزارش هفتگی یک‌صفحه‌ای برای مدیرعامل</li>
+            <li>شناسایی ۵ کالای راکد و ارائه راهکار فروش</li>
+            <li>افزایش میانگین سبد خرید مشتریان عمده</li>
+            <li>مستندسازی کامل رویه‌ها (SOP) برای پایداری</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تب ۲: چک‌لیست نظم فروشگاه -->
+  <section id="tab-checklist" class="tab-content">
+    <div class="card">
+      <div class="card-title">✅ چک‌لیست نظم فروشگاه و کنترل موجودی <span class="badge">قابل تیک‌زدن</span></div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="chk-fill"></div></div>
+        <div class="progress-text" id="chk-text">۰٪ آماده</div>
+        <button class="btn btn-primary btn-sm no-print" onclick="resetChecklist()">بازنشانی</button>
+      </div>
+
+      <div class="checklist-group">
+        <h4>الف) نظم و چیدمان فروشگاه</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">چیدمان جوراب و لباس زیر بر اساس پرفروش‌ترین‌ها در دسترس مشتری<small>کالای پرسود و پرفروش در ارتفاع چشم و مسیر ورود</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">کنترل روزانه برچسب قیمت و جلوگیری از فروش اشتباه یا ضرر<small>هماهنگی قیمت روی کالا با نرم‌افزار هلو</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">نظافت، ویترین و نورپردازی مناسب پیش از بازگشایی<small>تأثیر مستقیم بر جذب مشتری عمده و خرده</small></span></label>
+      </div>
+
+      <div class="checklist-group">
+        <h4>ب) کنترل موجودی و انبار</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">شمارش هفتگی موجودی و تطبیق با کاردکس هلو<small>شناسایی فوری مغایرت و جلوگیری از انبار منفی</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">ثبت فوری رسید ورود کارتن‌ها و خروج فروش در هلو<small>مبنای صحیح محاسبه پورسانت و سود</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">شناسایی کالای راکد (بدون فروش بیش از ۶۰ روز) و ارائه پیشنهاد تخفیف<small>آزادسازی سرمایه خوابیده در انبار</small></span></label>
+      </div>
+
+      <div class="checklist-group">
+        <h4>ج) پرسنل و انضباط کاری</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">ثبت حضور و غیاب دقیق و کنترل ورود/خروج شیفت‌ها<small>مبنای محاسبه حقوق و اضافه‌کاری</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">ارزیابی هفتگی عملکرد فروش هر پرسنل و اعلام شفاف پورسانت<small>افزایش انگیزه و رقابت سالم در تیم</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">کنترل پوشش و رفتار حرفه‌ای پرسنل در برخورد با مشتری<small>حفظ اعتبار برند الماس</small></span></label>
+      </div>
+
+      <div class="checklist-group">
+        <h4>د) امور اداری و گزارش‌دهی</h4>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">محاسبه حقوق، پورسانت و اضافه‌کاری تا ۲۵ هر ماه<small>پیش از موعد ارسال لیست بیمه و پرداخت</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">رد کردن لیست بیمه در مهلت قانونی و بایگانی فیش‌ها<small>جلوگیری از جریمه و اختلاف با پرسنل</small></span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()"><span class="txt">تهیه گزارش هفتگی فروش و ارائه به مدیرعامل<small>استفاده از قالب تب ۵ همین داشبورد</small></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- تب ۳: شیفت و وظایف -->
+  <section id="tab-shift" class="tab-content">
+    <div class="card">
+      <div class="card-title">📅 فرم برنامه‌ریزی شیفت هفتگی <span class="badge">قابل ویرایش</span></div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>نام پرسنل</th>
+              <th>نقش</th>
+              <th>شنبه</th>
+              <th>یکشنبه</th>
+              <th>دوشنبه</th>
+              <th>سه‌شنبه</th>
+              <th>چهارشنبه</th>
+              <th>پنجشنبه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" value="فروشنده ۱" style="width:110px;"></td>
+              <td><input type="text" value="فروش و صندوق" style="width:110px;"></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="فروشنده ۲" style="width:110px;"></td>
+              <td><input type="text" value="چیدمان و مشتری" style="width:110px;"></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="انباردار" style="width:110px;"></td>
+              <td><input type="text" value="ورود/خروج کالا" style="width:110px;"></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+              <td><select><option>صبح</option><option>عصر</option><option>تعطیل</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.8rem; color:var(--muted); margin-top:10px;">
+        نکته: این جدول نمونه است؛ در جلسه می‌توانم نسخه اختصاصی با تعداد واقعی پرسنل فروشگاه شما را تنظیم کنم.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 شرح وظایف پیشنهادی پرسنل (یک‌خطی و شفاف)</div>
+      <div class="grid-2">
+        <div class="res-box">
+          <div class="lbl" style="font-weight:800;">فروشنده / صندوق‌دار</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:4px;">راهنمایی مشتری، فروش مکمل، ثبت فاکتور در هلو، تحویل صندوق و جلوگیری از کسری وجه.</p>
+        </div>
+        <div class="res-box">
+          <div class="lbl" style="font-weight:800;">مسئول چیدمان و ویترین</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:4px;">نظم قفسه‌ها، برچسب قیمت، معرفی کالای جدید و پرفروش در نقطه دید مشتری.</p>
+        </div>
+        <div class="res-box">
+          <div class="lbl" style="font-weight:800;">انباردار</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:4px;">ثبت رسید ورود، خروج بر اساس فاکتور، شمارش هفتگی و گزارش مغایرت به مدیر داخلی.</p>
+        </div>
+        <div class="res-box">
+          <div class="lbl" style="font-weight:800;">مدیر داخلی ()</div>
+          <p style="font-size:.83rem; color:var(--muted); margin-top:4px;">برنامه‌ریزی شیفت، کنترل اهداف فروش، محاسبه حقوق/پورسانت، لیست بیمه و گزارش به مدیرعامل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تب ۴: ماشین حساب پورسانت و حقوق -->
+  <section id="tab-salary" class="tab-content">
+    <div class="card">
+      <div class="card-title">💰 محاسبه‌گر پورسانت پلکانی، اضافه‌کاری و حقوق <span class="badge">محاسبه آنی</span></div>
+      <p style="font-size:.84rem; color:var(--muted); margin-bottom:14px;">
+        نمونه‌ای از محاسبه شفاف پورسانت برای ایجاد انگیزه فروش و جلوگیری از اختلاف با پرسنل (قابل تطبیق با نرم‌افزار هلو).
+      </p>
+      <div class="grid-2">
+        <div class="field">
+          <label>حقوق پایه ماهانه (ریال)</label>
+          <input type="number" id="s-base" value="100000000" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>مبلغ فروش ماه پرسنل (ریال)</label>
+          <input type="number" id="s-sales" value="800000000" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>هدف فروش ماهانه (ریال)</label>
+          <input type="number" id="s-target" value="700000000" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>درصد پورسانت پایه (%)</label>
+          <input type="number" id="s-pct1" value="1.5" step="0.1" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>درصد پورسانت مازاد بر هدف (%)</label>
+          <input type="number" id="s-pct2" value="2.5" step="0.1" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>ساعت اضافه‌کاری</label>
+          <input type="number" id="s-ot" value="10" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>ضریب اضافه‌کاری (۱.۴ قانونی)</label>
+          <input type="number" id="s-otrate" value="1.4" step="0.1" oninput="calcSalary()">
+        </div>
+        <div class="field">
+          <label>سایر کسورات (مساعده/جریمه)</label>
+          <input type="number" id="s-ded" value="0" oninput="calcSalary()">
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="res-box">
+          <div class="lbl">درصد تحقق هدف</div>
+          <div class="val" id="r-ach">-</div>
+        </div>
+        <div class="res-box">
+          <div class="lbl">پورسانت پایه</div>
+          <div class="val" id="r-p1">-</div>
+        </div>
+        <div class="res-box">
+          <div class="lbl">پورسانت مازاد هدف</div>
+          <div class="val" id="r-p2">-</div>
+        </div>
+        <div class="res-box">
+          <div class="lbl">مبلغ اضافه‌کاری</div>
+          <div class="val" id="r-ot">-</div>
+        </div>
+        <div class="res-box good">
+          <div class="lbl">جمع پورسانت</div>
+          <div class="val" id="r-ptotal">-</div>
+        </div>
+        <div class="res-box good">
+          <div class="lbl">حقوق قابل پرداخت</div>
+          <div class="val" id="r-net">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 چک‌لیست ۶ مرحله‌ای حقوق و بیمه (ماهانه)</div>
+      <ol style="padding-right:20px; font-size:.88rem; color:#374151;">
+        <li>جمع‌آوری ساعت کار و اضافه‌کاری از دفتر حضور و غیاب تا ۲۵ ماه</li>
+        <li>استخراج مبلغ فروش هر پرسنل از نرم‌افزار هلو</li>
+        <li>محاسبه پورسانت طبق ماشین‌حساب بالا و تأیید مدیرعامل</li>
+        <li>صدور فیش حقوقی و ارسال به پرسنل برای شفافیت</li>
+        <li>تنظیم لیست بیمه و ارسال در مهلت قانونی (تا ۵ روز کاری)</li>
+        <li>بایگانی فیش‌ها، لیست بیمه و مستندات پورسانت در پرونده پرسنلی</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- تب ۵: گزارش هفتگی -->
+  <section id="tab-report" class="tab-content">
+    <div class="card">
+      <div class="card-title">📈 داشبورد گزارش هفتگی به مدیرعامل <span class="badge">قابل ویرایش</span></div>
+      <div class="grid-2">
+        <div class="field">
+          <label>فروش کل این هفته (ریال)</label>
+          <input type="number" id="w-sales" value="210000000" oninput="calcWeekly()">
+        </div>
+        <div class="field">
+          <label>هدف فروش هفتگی (ریال)</label>
+          <input type="number" id="w-target" value="200000000" oninput="calcWeekly()">
+        </div>
+        <div class="field">
+          <label>تعداد مشتری عمده جدید</label>
+          <input type="number" id="w-newcust" value="3" oninput="calcWeekly()">
+        </div>
+        <div class="field">
+          <label>تعداد مغایرت انبار شناسایی‌شده</label>
+          <input type="number" id="w-diff" value="1" oninput="calcWeekly()">
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="res-box good">
+          <div class="lbl">درصد تحقق هدف هفتگی</div>
+          <div class="val" id="w-ach">-</div>
+        </div>
+        <div class="res-box highlight">
+          <div class="lbl">اختلاف با هدف</div>
+          <div class="val" id="w-gap">-</div>
+        </div>
+        <div class="res-box">
+          <div class="lbl">مشتریان جدید</div>
+          <div class="val" id="w-nc">-</div>
+        </div>
+        <div class="res-box">
+          <div class="lbl">وضعیت مغایرت انبار</div>
+          <div class="val" id="w-diffstat">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏆 ۵ کالای پرفروش و ۵ کالای راکد هفته (نمونه)</div>
+      <div class="grid-2">
+        <div>
+          <h4 style="font-size:.9rem; color:var(--success); margin-bottom:8px;">پرفروش‌ها</h4>
+          <ul style="font-size:.84rem; padding-right:18px;">
+            <li>جوراب ساق‌بلند نخی — ۴۸۰ بسته</li>
+            <li>جوراب مچی طرح‌دار — ۳۹۰ بسته</li>
+            <li>لباس زیر نخی ساده — ۲۱۰ عدد</li>
+            <li>جوراب ورزشی ضخیم — ۱۸۰ بسته</li>
+            <li>ست جوراب + لباس زیر — ۹۵ ست</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:.9rem; color:var(--danger); margin-bottom:8px;">راکدها (بیش از ۶۰ روز)</h4>
+          <ul style="font-size:.84rem; padding-right:18px;">
+            <li>جوراب نیم‌ساق طرح قدیمی — ۱۲۰ بسته</li>
+            <li>لباس زیر سایز خاص — ۶۵ عدد</li>
+            <li>جوراب کودک طرح نامرغوب — ۹۰ بسته</li>
+            <li>ست فصلی پرفروش نبوده — ۴۰ ست</li>
+            <li>جوراب فانتزی کم‌تقاضا — ۵۵ بسته</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:.8rem; color:var(--muted); margin-top:10px;">
+        پیشنهاد: برای راکدها بسته تخفیفی ترکیبی با پرفروش‌ها تعریف شود تا سرمایه آزاد شود.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  این سند نمونه (MVP) برای ارائه در فرآیند مدیر داخلی فروشگاه پوشاک طراحی شده است. | نسخه ۱.۰
+</footer>
+
+<script>
+  function switchTab(id, btn){
+    document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toFa(n){ return Number(n).toLocaleString('fa-IR'); }
+  function fmt(n){ return Math.round(n).toLocaleString('fa-IR'); }
+
+  function updateProgress(){
+    const boxes = document.querySelectorAll('#tab-checklist input[type=checkbox]');
+    let checked = 0;
+    boxes.forEach(b=>{
+      const p = b.closest('.check-item');
+      if(b.checked){ checked++; p.classList.add('checked'); }
+      else p.classList.remove('checked');
+    });
+    const pct = Math.round((checked / boxes.length) * 100);
+    document.getElementById('chk-fill').style.width = pct + '%';
+    document.getElementById('chk-text').textContent = toFa(pct) + '٪ آماده';
+  }
+  function resetChecklist(){
+    document.querySelectorAll('#tab-checklist input[type=checkbox]').forEach(b=>{
+      b.checked=false; b.closest('.check-item').classList.remove('checked');
+    });
+    updateProgress();
+  }
+
+  function calcSalary(){
+    const base = +document.getElementById('s-base').value || 0;
+    const sales = +document.getElementById('s-sales').value || 0;
+    const target = +document.getElementById('s-target').value || 0;
+    const pct1 = (+document.getElementById('s-pct1').value || 0) / 100;
+    const pct2 = (+document.getElementById('s-pct2').value || 0) / 100;
+    const ot = +document.getElementById('s-ot').value || 0;
+    const otr = +document.getElementById('s-otrate').value || 1;
+    const ded = +document.getElementById('s-ded').value || 0;
+
+    const ach = target > 0 ? (sales / target) * 100 : 0;
+    const commissionBase = Math.min(sales, target) * pct1;
+    const extraSales = Math.max(0, sales - target);
+    const commissionExtra = extraSales * pct2;
+    const otAmount = (base / 220) * ot * otr;
+    const totalCommission = commissionBase + commissionExtra;
+    const net = base + totalCommission + otAmount - ded;
+
+    document.getElementById('r-ach').textContent = ach.toFixed(1) + '٪';
+    document.getElementById('r-p1').textContent = fmt(commissionBase);
+    document.getElementById('r-p2').textContent = fmt(commissionExtra);
+    document.getElementById('r-ot').textContent = fmt(otAmount);
+    document.getElementById('r-ptotal').textContent = fmt(totalCommission);
+    document.getElementById('r-net').textContent = fmt(net);
+  }
+
+  function calcWeekly(){
+    const s = +document.getElementById('w-sales').value || 0;
+    const t = +document.getElementById('w-target').value || 0;
+    const nc = +document.getElementById('w-newcust').value || 0;
+    const d = +document.getElementById('w-diff').value || 0;
+
+    const ach = t > 0 ? (s / t) * 100 : 0;
+    const gap = s - t;
+
+    document.getElementById('w-ach').textContent = ach.toFixed(1) + '٪';
+    document.getElementById('w-gap').textContent = fmt(gap);
+    document.getElementById('w-nc').textContent = toFa(nc);
+    document.getElementById('w-diffstat').textContent = d === 0 ? 'بدون مغایرت' : (d + ' مورد نیازمند بررسی');
+  }
+
+  window.addEventListener('DOMContentLoaded', ()=>{
+    updateProgress();
+    calcSalary();
+    calcWeekly();
+  });
+</script>
+</body>
+</html>
